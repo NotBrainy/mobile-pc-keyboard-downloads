@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "verified": [
+    "Generated local CA and TLS 1.2+",
+    "Verified HTTPS with matching trusted CA",
+    "Served phone interface",
+    "Rejected invalid pairing",
+    "Paired and issued token",
+    "Dispatched synthetic pointer and F1 key events",
+    "Rejected authenticated terminal, direct command, file, screenshot and PC telemetry messages",
+    "Blocked HTTP file/image/Bluetooth/companion routes even for paired phone",
+    "Blocked foreign browser origin",
+    "Local files are owner-only",
+    "Reconnected with saved token",
+    "Rotated pairing code"
+  ],
+  "not_verified": [
+    "Real keyboard/mouse hardware",
+    "Android pairing on Linux LAN",
+    "Bluetooth",
+    "Linux companion features"
+  ]
+}

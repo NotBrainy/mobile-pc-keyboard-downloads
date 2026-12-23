@@ -1,0 +1,38 @@
+name: Add verified Linux beta downloads
+on:
+  push:
+    branches: [main]
+    paths: ['linux/**','.github/workflows/publish-linux-beta.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Linux package and extracted test report
+        working-directory: linux
+        run: |
+          sha256sum -c Mobile-PC-Keyboard-Linux-x64.sha256
+          test "$(sha256sum Mobile-PC-Keyboard-Linux-x64.tar.gz | cut -d' ' -f1)" = "9e5ea8f8ffc9bdd0021161f76299035ec9e3b9768375e41deb24afc0b956e682"
+          jq -e '.ok == true' linux-extracted-test.json
+      - name: Append new assets only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=v1.0.0-beta.1
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > existing-assets
+          grep -Fxq Mobile-PC-Keyboard-Android-v1.0.0-beta.1.apk existing-assets
+          grep -Fxq Mobile-PC-Keyboard-Windows-x64.zip existing-assets
+          for name in Mobile-PC-Keyboard-Linux-x64.tar.gz Mobile-PC-Keyboard-Linux-x64.sha256 linux-extracted-test.json; do
+            if ! grep -Fxq "$name" existing-assets; then
+              gh release upload "$tag" "linux/$name" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json body --jq .body > current-notes.md
+          if ! grep -Fq 'Linux x64 Wi-Fi beta' current-notes.md; then
+            printf '\n\n### Linux x64 Wi-Fi beta\nUnsigned portable TAR.GZ for X11/Xorg, glibc 2.39+, Ubuntu 24.04 or compatible (Mint 22 family intended), xclip required. Source, executable and clean-extraction smoke tests passed; actual Android/Linux LAN pairing and physical input remain unverified. No Wayland, ARM, Bluetooth or advanced companion features. Use the separate Linux SHA-256 file and read START-HERE.md inside the archive.\n' >> current-notes.md
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes-file current-notes.md
+          fi
