@@ -1,0 +1,30 @@
+name: Publish verified beta release
+on:
+  push:
+    branches: [main]
+    paths: ['downloads/**','.github/workflows/publish-release.yml','RELEASE-NOTES.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact release files
+        working-directory: downloads
+        run: |
+          sha256sum -c RELEASE-SHA256SUMS.txt
+          test -s Mobile-PC-Keyboard-Android-v1.0.0-beta.1.apk
+          test -s Mobile-PC-Keyboard-Windows-x64.zip
+          test -s Mobile-PC-Keyboard-Third-Party-Notices.zip
+      - name: Publish prerelease with attached installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0-beta.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Existing prerelease; never replace signed assets automatically."
+            exit 1
+          fi
+          gh release create v1.0.0-beta.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Mobile PC Keyboard v1.0.0-beta.1 (Free preview)" --notes-file RELEASE-NOTES.md downloads/Mobile-PC-Keyboard-Android-v1.0.0-beta.1.apk downloads/Mobile-PC-Keyboard-Windows-x64.zip downloads/Mobile-PC-Keyboard-Third-Party-Notices.zip downloads/RELEASE-SHA256SUMS.txt downloads/windows-source-test.json downloads/windows-executable-test.json

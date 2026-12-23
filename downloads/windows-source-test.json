@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "verified": [
+    "Generated local CA and TLS 1.2+",
+    "Verified HTTPS with matching trusted CA",
+    "Served phone interface",
+    "Rejected invalid pairing",
+    "Paired and issued token",
+    "Dispatched synthetic pointer event",
+    "Reconnected with saved token",
+    "Rotated pairing code"
+  ],
+  "not_verified": [
+    "Real keyboard/mouse hardware",
+    "Android pairing on Windows LAN",
+    "Bluetooth",
+    "Windows companion features"
+  ]
+}
