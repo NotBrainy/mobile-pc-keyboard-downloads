@@ -4,6 +4,7 @@ Turn your Android phone into a wireless mouse and keyboard for your PC.
 **Free public beta · Windows 10/11 x64 and Android.** No subscription, paid checkout or ads inside this preview. Future Pro features and one-time licensing are planned, not currently sold.
 
 ## Downloads
+[Official Mobile PC Keyboard website](https://mobile-pc-keyboard-launch-preview.closedcroft512.chatgpt.site) ·
 [Beta release and checksums](https://github.com/NotBrainy/mobile-pc-keyboard-downloads/releases/tag/v1.0.0-beta.1)  
 [Install and pair with Windows](INSTALL-WINDOWS.md) · [Privacy and beta scope](PRIVACY.md)
 
