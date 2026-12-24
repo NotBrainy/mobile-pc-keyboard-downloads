@@ -1,0 +1,4 @@
+ed1c8e36a727f289f7e635c514f4d0782de9f0d4fb0c68853fbc0b812052163d  Mobile-PC-Keyboard-Android-v1.0.0-beta.3.apk
+bc4cba619956db6ccebc17e8a587d23eb146bf8af99aaf039c0cda95ad638c62  Mobile-PC-Keyboard-Windows-x64.zip
+9e5ea8f8ffc9bdd0021161f76299035ec9e3b9768375e41deb24afc0b956e682  Mobile-PC-Keyboard-Linux-x64.tar.gz
+a6b288a592fba1b989452fa89c1d096e60a2c6b98e1dbd89b1b6e65bdcc748b4  Mobile-PC-Keyboard-Third-Party-Notices.zip

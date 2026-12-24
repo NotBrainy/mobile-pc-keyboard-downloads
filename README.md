@@ -5,7 +5,7 @@ Turn your Android phone into a wireless mouse and keyboard for your PC.
 
 ## Downloads
 [Official Mobile PC Keyboard website](https://notbrainy.github.io/mobilepckeyboard/) ·
-[Beta release and checksums](https://github.com/NotBrainy/mobile-pc-keyboard-downloads/releases/tag/v1.0.0-beta.2)
+[Beta release and checksums](https://github.com/NotBrainy/mobile-pc-keyboard-downloads/releases/tag/v1.0.0-beta.3)
 [Install and pair with Windows](INSTALL-WINDOWS.md) · [Install and pair with Linux](INSTALL-LINUX.md) · [Privacy and beta scope](PRIVACY.md)
 
 Download both the Android APK and the Windows ZIP. Extract the entire Windows ZIP and run the EXE as a normal user. Keep both devices on the same trusted private Wi-Fi network; the first pairing requires trusting your own PC's unique local CA (see installation guide). Do not expose the receiver to the Internet.
